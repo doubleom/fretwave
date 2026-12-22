@@ -1,0 +1,35 @@
+# Private local settings and key material
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.kdbx
+*.local
+credentials*.json
+secrets.*
+.secrets/
+.aws/
+.ssh/
+.npmrc
+.netrc
+# Editors, OS and test output
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.log
+*.bundle
+*.zip
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+playwright-report/
+test-results/
+node_modules/
+dist/

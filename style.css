@@ -1,0 +1,74 @@
+* {box-sizing:border-box}
+body {background:#f6f6ef;color:#193633;margin:0 auto;width:min(92%,1320px);font:16px system-ui,sans-serif}
+header,.bar,.intro,.legend,.formula,#tones {display:flex;align-items:center}
+header {gap:10px;font-size:23px;letter-spacing:-1px;font-weight:750;padding:22px 0;border-bottom:1px solid #d9ddd4}
+header span,small {margin-left:auto;font-size:14px;font-weight:500;letter-spacing:0;color:#566860}
+.intro,.bar {justify-content:space-between}
+.intro {margin:28px 0}
+h1,h2 {margin:0;letter-spacing:-.045em}
+h1 {font-size:clamp(36px,5vw,62px);line-height:1.1}
+#wave {width:32%;max-width:360px;stroke:#40967a;fill:none}
+.controls {display:grid;grid-template-columns:155px minmax(210px,320px) 1fr;gap:18px;font-weight:600;font-size:14px}
+.controls>div {justify-self:end}
+select,button,.switch {border-radius:12px;cursor:pointer;border:0;font:600 16px system-ui;color:inherit}
+select,.switch {display:block;margin-top:7px;height:50px;width:100%;background:white;border:1px solid #d6dbd2;padding:0 14px}
+.switch {display:flex;background:#e7eae2;padding:4px}
+.switch button {background:none;width:112px;border-radius:9px}
+.switch [aria-pressed=true] {background:white;box-shadow:0 1px 4px #17362c22}
+.panel {background:#152e2c;color:white;border-radius:23px;margin:26px 0;padding:25px;box-shadow:0 8px 16px #19363312}
+#play {background:#adf3cd;color:#152e2c;padding:12px 20px;font-size:15px}
+#play:hover {background:white}
+.scroll {overflow-x:auto;scrollbar-color:#63827a transparent;margin:22px 0 16px}
+#board {display:grid;grid-template-columns:30px repeat(23,1fr);min-width:1134px;text-align:center}
+.number {color:#b4c9bf;font-size:13px;height:30px}
+.cell {height:46px;display:grid;place-items:center;position:relative;border-right:2px solid #71837d;background:#233f3c}
+.cell.open {background:#152e2c;border-right:5px solid #d7ded3}
+.cell:before,.cell:after {content:"";position:absolute}
+.cell:before {width:100%;height:var(--weight);background:#91a39d}
+.inlay:after {bottom:-5px;background:#607c73;border-radius:50%;width:10px;height:10px;z-index:1}
+.pitch {display:grid;place-items:center;background:#adf3cd;color:#112e28;border-radius:50%;width:34px;height:34px;font-size:14px;font-weight:700;position:relative;padding:0}
+.root {background:#ff986d}
+button.pitch:hover,button.pitch:focus-visible,.sounding {transform:scale(1.12);box-shadow:0 0 0 2px white}
+.legend {gap:20px;font-size:14px}
+.legend span:before {content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#adf3cd;margin-right:8px}
+.legend span:first-child:before {background:#ff986d}
+small {color:#c0d1c9}
+.formula {gap:5%;padding:0 2% 30px}
+.formula h2 {font-size:20px}
+#tones {flex:1;justify-content:space-around}
+#tones div {display:grid;justify-items:center;gap:5px;color:#52645d;font-size:14px}
+@media(max-width:760px){
+  header {font-size:19px;padding:15px 0;gap:6px}
+  header span {font-size:11px}
+  .intro {margin:22px 0}
+  .controls {grid-template-columns:30% 1fr;gap:12px}
+  .controls>div {grid-column:span 2;justify-self:stretch}
+  .switch button {width:50%}
+  select {padding:0 5px}
+  .panel {padding:16px 12px;margin:18px 0}
+  .scroll {margin:14px -12px;padding:0 12px}
+  h2 {font-size:18px}
+  #play {font-size:13px;padding:11px;white-space:nowrap}
+  .legend {gap:10px;font-size:12px;flex-wrap:wrap}
+  small {font-size:11px}
+  .formula {display:block;padding:0 0 20px}
+  #tones {margin-top:14px}
+  #board {min-width:1180px}
+}
+.string {position:sticky;left:0;background:#152e2c;z-index:2;display:grid;place-items:center;font-weight:600}
+.scroll {scroll-padding-inline-start:34px}
+button.pitch {scroll-margin:5px}
+button.pitch:before {content:"";position:absolute;inset:-5px}
+.pitch.root {border:2px solid #152e2c;outline:1px solid #ff986d}
+button.pitch:focus-visible {outline:3px solid white}
+#tones .root {border-color:#f6f6ef;outline-color:#923e1b}
+#status:not(:empty) {margin-top:12px}
+@media(max-width:760px){
+  #play {min-height:44px}
+  .switch {height:54px}
+  small {margin-left:0}
+  .controls>* {min-width:0}
+  .bar {gap:8px}
+}
+details {padding:12px 0 30px;font-size:14px;max-width:65ch}
+summary {cursor:pointer;font-weight:600;padding:12px 0}
